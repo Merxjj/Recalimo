@@ -37,18 +37,18 @@ const createClaim = async (req, res) => {
     // Email the item owner — someone claimed their item
     await sendEmail({
       to: item.postedBy.email,
-      subject: `ClaimIt — Someone claimed your item: ${item.title}`,
+      subject: `Recalimo — Someone claimed your item: ${item.title}`,
       html: `
         <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto;">
-          <h2 style="color: #7C3AED;">Someone claimed your item!</h2>
+          <h2 style="color: #6D28D9;">Someone claimed your item!</h2>
           <p>Hi ${item.postedBy.name},</p>
           <p>A user has submitted a claim for your item <strong>${item.title}</strong>.</p>
-          <p>Log in to ClaimIt to review and approve or reject the claim.</p>
+          <p>Log in to Recalimo to review and approve or reject the claim.</p>
           <a href="${process.env.CLIENT_URL}/my-posts"
-             style="display:inline-block; background:#7C3AED; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; margin-top:12px;">
+             style="display:inline-block; background:#6D28D9; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; margin-top:12px;">
             Review Claim
           </a>
-          <p style="color:#9CA3AF; font-size:12px; margin-top:24px;">ClaimIt — Campus Lost & Found</p>
+          <p style="color:#9CA3AF; font-size:12px; margin-top:24px;">Recalimo — Campus Lost & Found</p>
         </div>
       `,
     });
@@ -85,7 +85,7 @@ const approveClaim = async (req, res) => {
     // Email the claimant — their claim was approved
     await sendEmail({
       to: claim.claimedBy.email,
-      subject: `ClaimIt — Your claim was approved: ${claim.item.title}`,
+      subject: `Recalimo — Your claim was approved: ${claim.item.title}`,
       html: `
         <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto;">
           <h2 style="color: #16A34A;">Your claim was approved! ✅</h2>
@@ -100,7 +100,7 @@ const approveClaim = async (req, res) => {
              style="display:inline-block; background:#7C3AED; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; margin-top:12px;">
             View My Claims
           </a>
-          <p style="color:#9CA3AF; font-size:12px; margin-top:24px;">ClaimIt — Campus Lost & Found</p>
+          <p style="color:#9CA3AF; font-size:12px; margin-top:24px;">Recalimo — Campus Lost & Found</p>
         </div>
       `,
     });
@@ -135,7 +135,7 @@ const rejectClaim = async (req, res) => {
     // Email the claimant — their claim was rejected
     await sendEmail({
       to: claim.claimedBy.email,
-      subject: `ClaimIt — Update on your claim: ${claim.item.title}`,
+      subject: `Recalimo — Update on your claim: ${claim.item.title}`,
       html: `
         <div style="font-family: sans-serif; max-width: 500px; margin: 0 auto;">
           <h2 style="color: #DC2626;">Claim not approved</h2>
@@ -146,7 +146,7 @@ const rejectClaim = async (req, res) => {
              style="display:inline-block; background:#7C3AED; color:white; padding:10px 20px; border-radius:8px; text-decoration:none; margin-top:12px;">
             Browse Items
           </a>
-          <p style="color:#9CA3AF; font-size:12px; margin-top:24px;">ClaimIt — Campus Lost & Found</p>
+          <p style="color:#9CA3AF; font-size:12px; margin-top:24px;">Recalimo — Campus Lost & Found</p>
         </div>
       `,
     });

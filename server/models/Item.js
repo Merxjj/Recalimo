@@ -43,6 +43,10 @@ const itemSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    isDemo: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

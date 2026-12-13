@@ -47,11 +47,11 @@ const MyClaimsPage = () => {
 
   if (loading)
     return (
-      <div className="max-w-2xl mx-auto space-y-4">
-        {[...Array(3)].map((_, i) => (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {[...Array(4)].map((_, i) => (
           <div
             key={i}
-            className="bg-white rounded-2xl border border-gray-100 p-5 flex gap-4 animate-pulse"
+            className="bg-white rounded-xl border border-gray-200 p-5 flex gap-4 animate-pulse"
           >
             <div className="w-16 h-16 rounded-xl bg-gray-100 shrink-0" />
             <div className="flex-1 space-y-3 py-1">
@@ -147,7 +147,7 @@ const MyClaimsPage = () => {
             {title} · {items.length}
           </h2>
         </div>
-        <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {items.map((claim) => (
             <ClaimRow key={claim._id} claim={claim} />
           ))}
@@ -156,7 +156,7 @@ const MyClaimsPage = () => {
     );
 
   return (
-    <div className="max-w-2xl mx-auto animate-fade-up">
+    <div className="animate-fade-up">
       {/* Header */}
       <div className="mb-8">
         <h1

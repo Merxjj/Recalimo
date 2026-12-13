@@ -44,9 +44,9 @@ const MyPostsPage = () => {
   const resolvedItems = items.filter((i) => i.status === 'resolved');
 
   if (loading) return (
-    <div className="max-w-2xl mx-auto space-y-4">
-      {[...Array(3)].map((_, i) => (
-        <div key={i} className="bg-white rounded-2xl border border-gray-100 p-5 flex gap-4 animate-pulse">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {[...Array(4)].map((_, i) => (
+        <div key={i} className="bg-white rounded-xl border border-gray-200 p-5 flex gap-4 animate-pulse">
           <div className="w-20 h-20 rounded-xl bg-gray-100 shrink-0" />
           <div className="flex-1 space-y-3 py-1">
             <div className="h-4 bg-gray-100 rounded w-1/2" />
@@ -137,7 +137,7 @@ const MyPostsPage = () => {
   );
 
   return (
-    <div className="max-w-2xl mx-auto animate-fade-up">
+    <div className="animate-fade-up">
 
       {/* Header */}
       <div className="flex justify-between items-center mb-8">
@@ -182,7 +182,7 @@ const MyPostsPage = () => {
               Active · {activeItems.length}
             </h2>
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {activeItems.map((item) => (
               <ItemRow key={item._id} item={item} />
             ))}
@@ -199,7 +199,7 @@ const MyPostsPage = () => {
               Resolved · {resolvedItems.length}
             </h2>
           </div>
-          <div className="flex flex-col gap-3 opacity-75">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 opacity-75">
             {resolvedItems.map((item) => (
               <ItemRow key={item._id} item={item} />
             ))}

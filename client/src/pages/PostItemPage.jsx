@@ -10,12 +10,12 @@ const categories = ['Electronics', 'Clothing', 'Books', 'Accessories', 'Other'];
 
 const InputField = ({ label, children }) => (
   <div>
-    <label className="block text-sm font-semibold text-gray-700 mb-1.5">{label}</label>
+    <label className="block text-sm font-medium text-gray-700 mb-1.5">{label}</label>
     {children}
   </div>
 );
 
-const inputClass = "w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition bg-gray-50 focus:bg-white";
+const inputClass = "w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-500 transition bg-white";
 
 const PostItemPage = () => {
   const [formData, setFormData] = useState({
@@ -77,40 +77,40 @@ const PostItemPage = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto py-4 animate-fade-up">
-      <div className="mb-8">
-        <h1 className="text-2xl font-extrabold text-gray-900" style={{ fontFamily: 'Plus Jakarta Sans' }}>
+    <div className="max-w-xl mx-auto py-2 animate-fade-up">
+      <div className="mb-7">
+        <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
           Report an Item
         </h1>
         <p className="text-sm text-gray-500 mt-1">Fill in the details to post a lost or found item</p>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <div className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
 
           {/* Type Toggle */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Item Type</label>
-            <div className="flex rounded-xl border border-gray-200 overflow-hidden bg-gray-50 p-1 gap-1">
+            <label className="block text-sm font-medium text-gray-700 mb-2">Item Type</label>
+            <div className="grid grid-cols-2 rounded-lg border border-gray-200 bg-gray-50 p-1 gap-1">
               {['lost', 'found'].map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setFormData({ ...formData, type: t })}
-                  className={`flex-1 py-2.5 rounded-lg text-sm font-bold capitalize transition-all duration-200 ${
+                  className={`py-2 rounded-md text-sm font-semibold capitalize transition-all duration-150 ${
                     formData.type === t
                       ? t === 'lost'
-                        ? 'bg-red-500 text-white shadow-sm'
-                        : 'bg-green-500 text-white shadow-sm'
-                      : 'text-gray-500 hover:text-gray-800'
+                        ? 'bg-red-600 text-white shadow-xs'
+                        : 'bg-emerald-600 text-white shadow-xs'
+                      : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
-                  {t === 'lost' ? '😟 Lost' : '🎉 Found'}
+                  {t}
                 </button>
               ))}
             </div>
             {!formData.type && (
-              <p className="text-xs text-gray-400 mt-1">Please select Lost or Found</p>
+              <p className="text-xs text-gray-400 mt-1.5">Please select Lost or Found</p>
             )}
           </div>
 

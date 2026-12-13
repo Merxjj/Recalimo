@@ -58,10 +58,10 @@ const ItemDetailPage = () => {
 
   if (loading)
     return (
-      <div className="max-w-2xl mx-auto animate-pulse">
-        <div className="h-72 bg-gray-100 rounded-2xl mb-6" />
-        <div className="space-y-4">
-          <div className="h-6 bg-gray-100 rounded w-1/2" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-pulse">
+        <div className="lg:col-span-6 h-80 sm:h-[420px] bg-gray-100 rounded-2xl" />
+        <div className="lg:col-span-6 space-y-4 py-2">
+          <div className="h-7 bg-gray-100 rounded w-1/2" />
           <div className="h-4 bg-gray-100 rounded w-full" />
           <div className="h-4 bg-gray-100 rounded w-2/3" />
         </div>
@@ -87,11 +87,11 @@ const ItemDetailPage = () => {
   const isResolved = item?.status === "resolved";
 
   return (
-    <div className="max-w-2xl mx-auto animate-fade-up">
+    <div className="animate-fade-up">
       {/* Back */}
       <button
         onClick={() => navigate(-1)}
-        className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-purple-600 transition-colors mb-6 group"
+        className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-violet-700 transition-colors mb-6 group"
       >
         <span className="group-hover:-translate-x-0.5 transition-transform">
           ←
@@ -99,12 +99,14 @@ const ItemDetailPage = () => {
         Back
       </button>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        {/* Image column */}
+        <div className="lg:col-span-6 bg-gray-50 border-b lg:border-b-0 lg:border-r border-gray-200 flex items-center justify-center">
         {/* Image */}
         {/* {item.imageURL && item.imageURL !== '' ? (
           <img src={item.imageURL} alt={item.title} className="w-full h-72 object-cover" />
         ) : (
-          <div className="w-full h-72 bg-gradient-to-br from-purple-50 to-indigo-50 flex flex-col items-center justify-center text-gray-300 gap-3">
+          <div className="w-full h-72 sm:h-96 lg:h-full lg:min-h-[440px] bg-gray-50 flex flex-col items-center justify-center text-gray-300 gap-3">
             <svg className="w-14 h-14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
@@ -116,8 +118,9 @@ const ItemDetailPage = () => {
             <img
               src={item.imageURL}
               alt={item.title}
+              loading="lazy"
               onClick={() => setLightbox(true)}
-              className="w-full h-72 object-cover cursor-zoom-in transition-opacity hover:opacity-90"
+              className="w-full h-72 sm:h-96 lg:h-full lg:min-h-[440px] object-cover object-center cursor-zoom-in transition-opacity hover:opacity-90"
             />
             {/* Lightbox overlay */}
             {lightbox && (
@@ -145,7 +148,7 @@ const ItemDetailPage = () => {
             )}
           </>
         ) : (
-          <div className="w-full h-72 bg-gradient-to-br from-purple-50 to-indigo-50 flex flex-col items-center justify-center text-gray-300 gap-3">
+          <div className="w-full h-72 sm:h-96 lg:h-full lg:min-h-[440px] bg-gray-50 flex flex-col items-center justify-center text-gray-300 gap-3">
             <svg
               className="w-14 h-14"
               fill="none"
@@ -166,7 +169,8 @@ const ItemDetailPage = () => {
 {/* Why cursor-zoom-in? It signals to the user that clicking will zoom in — standard UX pattern used by Twitter, LinkedIn, every e-commerce site.
 Why click overlay to close? Reduces friction. User doesn't have to find the X button — just click anywhere outside. */}
 
-        <div className="p-6 sm:p-8">
+        </div>
+        <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
           {/* Title + badges */}
           <div className="flex justify-between items-start gap-3 mb-6">
             <h1
@@ -176,15 +180,22 @@ Why click overlay to close? Reduces friction. User doesn't have to find the X bu
               {item.title}
             </h1>
             <div className="flex flex-col items-end gap-2 shrink-0">
-              <span
-                className={`text-xs font-bold px-3 py-1 rounded-full border ${
-                  item.type === "lost"
-                    ? "bg-red-50 text-red-600 border-red-100"
-                    : "bg-green-50 text-green-700 border-green-100"
-                }`}
-              >
-                {item.type?.toUpperCase()}
-              </span>
+              <div className="flex items-center gap-1.5">
+                {item.isDemo && (
+                  <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-600 border border-gray-200">
+                    Demo listing
+                  </span>
+                )}
+                <span
+                  className={`text-xs font-bold px-3 py-1 rounded-full border ${
+                    item.type === "lost"
+                      ? "bg-red-50 text-red-600 border-red-100"
+                      : "bg-green-50 text-green-700 border-green-100"
+                  }`}
+                >
+                  {item.type?.toUpperCase()}
+                </span>
+              </div>
               <span
                 className={`text-xs font-medium px-3 py-0.5 rounded-full ${
                   isResolved

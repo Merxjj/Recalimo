@@ -41,7 +41,7 @@ const ScrollToTop = () => {
         height: '38px',
         border: 'none',
         borderRadius: '50%',
-        backgroundColor: '#5b36c2',
+        backgroundColor: '#6D28D9',
         color: '#ffffff',
         fontSize: '20px',
         lineHeight: 1,

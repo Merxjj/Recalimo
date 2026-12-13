@@ -12,7 +12,7 @@ cloudinary.config({
 const storage = new CloudinaryStorage({
   cloudinary,
   params: {
-    folder: 'claimit',
+    folder: 'recalimo',
     allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
   },
 });

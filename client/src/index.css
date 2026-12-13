@@ -1,33 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 :root {
-  --purple: #7C3AED;
+  --purple: #6D28D9;
   --purple-dark: #5B21B6;
   --purple-light: #EDE9FE;
-  --navy: #1E1B4B;
+  --navy: #111827;
   --lavender-bg: #F5F3FF;
-  --page-bg: #F9FAFB;
+  --page-bg: #FAFAFA;
+  --surface: #FFFFFF;
   --border: #E5E7EB;
-  --found: #16A34A;
+  --text-muted: #6B7280;
+  --found: #15803D;
   --lost: #DC2626;
-  --pending: #D97706;
-}
-
-* {
-  font-family: 'DM Sans', sans-serif;
-}
-
-h1, h2, h3, h4, h5, h6, .font-display {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  --pending: #B45309;
 }
 
 body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--page-bg);
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.app-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+@media (min-width: 640px) {
+  .app-container {
+    width: 94%;
+    padding-inline: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-container {
+    width: 90%;
+    max-width: 1520px;
+  }
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -37,50 +59,52 @@ body {
 }
 
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1); }
 }
 
-.animate-fade-up   { animation: fadeUp  0.5s ease both; }
-.animate-fade-in   { animation: fadeIn  0.4s ease both; }
-.animate-scale-in  { animation: scaleIn 0.4s ease both; }
+.animate-fade-up   { animation: fadeUp  0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in   { animation: fadeIn  0.25s ease both; }
+.animate-scale-in  { animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.2s; }
-.delay-300 { animation-delay: 0.3s; }
-.delay-400 { animation-delay: 0.4s; }
-.delay-500 { animation-delay: 0.5s; }
+.delay-100 { animation-delay: 0.06s; }
+.delay-200 { animation-delay: 0.12s; }
+.delay-300 { animation-delay: 0.18s; }
+.delay-400 { animation-delay: 0.24s; }
+.delay-500 { animation-delay: 0.3s; }
 
 .card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 .card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.12);
+  transform: translateY(-2px);
+  border-color: #C4B5FD;
+  box-shadow: 0 8px 24px -6px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(109, 40, 217, 0.06);
 }
 
 .btn-primary {
   background-color: var(--purple);
-  color: white;
-  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  color: #FFFFFF;
+  border: 1px solid var(--purple);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
 }
 .btn-primary:hover {
   background-color: var(--purple-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+  border-color: var(--purple-dark);
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.24);
 }
 .btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(1px);
 }
 
 .btn-outline {
-  border: 2px solid var(--purple);
-  color: var(--purple);
-  transition: all 0.2s ease;
-  background: transparent;
+  border: 1px solid #D1D5DB;
+  color: #1F2937;
+  background-color: #FFFFFF;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn-outline:hover {
-  background-color: var(--purple);
-  color: white;
-  transform: translateY(-1px);
+  border-color: #C4B5FD;
+  background-color: var(--lavender-bg);
+  color: var(--purple-dark);
 }

@@ -34,11 +34,12 @@ const getAllItems = async (req, res) => {
 const getStats = async (req, res) => {
   try {
     const totalItems = await Item.countDocuments();
+    const demoItems = await Item.countDocuments({ isDemo: true });
     const resolvedItems = await Item.countDocuments({ status: 'resolved' });
-    const totalUsers = await User.countDocuments();
+    const totalUsers = await User.countDocuments({ isDemo: { $ne: true } });
     const totalClaims = await Claim.countDocuments();
 
-    res.status(200).json({ totalItems, resolvedItems, totalUsers, totalClaims });
+    res.status(200).json({ totalItems, resolvedItems, totalUsers, totalClaims, demoItems });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

@@ -15,10 +15,10 @@ import ScrollToTop from './components/ScrollToTop';
 
 const App = () => {
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen bg-[#FAFAFA] text-gray-900 flex flex-col">
       <ScrollToTop />
       <Navbar />
-      <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-8">
+      <main className="flex-1 app-container py-8 sm:py-10">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/items" element={<ItemsPage />} />
@@ -31,10 +31,10 @@ const App = () => {
           <Route path="/my-posts" element={
             <ProtectedRoute><MyPostsPage /></ProtectedRoute>
           } />
-          <Route path="*" element={<NotFoundPage />} />
           <Route path="/my-claims" element={
             <ProtectedRoute><MyClaimsPage /></ProtectedRoute>
           } />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />
