@@ -43,6 +43,11 @@ const limiter = rateLimit({
 });
 app.use('/api', limiter);
 
+// Health check endpoint (for uptime monitors)
+app.get('/api/health', (req, res) => {
+  res.status(200).json({ status: 'ok', uptime: Math.floor(process.uptime()) });
+});
+
 //  Routes ─
 app.use('/api/auth', authRoutes);
 app.use('/api/items', itemRoutes);
