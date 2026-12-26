@@ -2,7 +2,8 @@
 
 > Lost something? Let's bring it back.
 
-**Live Demo:** [recalimo-5iw5-psi.vercel.app](https://recalimo-5iw5-psi.vercel.app/)
+**Live Demo:** [recalimo-5iw5-psi.vercel.app](https://recalimo-5iw5-psi.vercel.app/)  
+**Backend API:** [recalimo.onrender.com](https://recalimo.onrender.com)
 
 A full-stack MERN web application where students can report lost or found items, search and filter listings, submit claims, and connect with owners via email to coordinate returns.
 
@@ -22,8 +23,8 @@ A full-stack MERN web application where students can report lost or found items,
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Merxjj/Reclaimo.git
-cd Reclaimo
+git clone https://github.com/Merxjj/Recalimo.git
+cd Recalimo
 ```
 
 ### 2. Backend (`server/`)
