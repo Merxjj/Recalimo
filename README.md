@@ -2,6 +2,8 @@
 
 > Lost something? Let's bring it back.
 
+**Live Demo:** [recalimo-5iw5-psi.vercel.app](https://recalimo-5iw5-psi.vercel.app/)
+
 A full-stack MERN web application where students can report lost or found items, search and filter listings, submit claims, and connect with owners via email to coordinate returns.
 
 ## Features
